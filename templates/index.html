@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ settings.name_site }}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f7f7f7;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+        .container {
+            max-width: 700px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .logo {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .logo img {
+            width: 120px;
+            border-radius: 10px;
+        }
+        h1 {
+            text-align: center;
+            color: #2a7ae2;
+        }
+        p.description {
+            font-size: 1.1em;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .contact-info {
+            line-height: 1.8;
+        }
+        .contact-info strong {
+            color: #000;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            {% if settings.logo_site %}
+                <img src="{{ settings.logo_site.url }}" alt="Логотип">
+            {% endif %}
+        </div>
+
+        <h1>{{ settings.name_site }}</h1>
+        <p class="description">{{ settings.description_site }}</p>
+
+        <div class="contact-info">
+            <p><strong>Телефон:</strong> {{ settings.number_site }}</p>
+            <p><strong>Email:</strong> {{ settings.email_site }}</p>
+            <p><strong>Адрес:</strong> {{ settings.locate }}</p>
+        </div>
+    </div>
+</body>
+</html>
